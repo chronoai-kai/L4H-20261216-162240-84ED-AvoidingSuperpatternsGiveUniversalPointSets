@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "e76f193e977ced6fc60c36e6db360aab38f99f293e2f30012a431cfef4121267",
-      "source": {
-        "revision": "9a9527194c7985fba0a3ff8643b658e5a47fbc21",
-        "path": "README.md",
-        "sha256": "426288298310b4ceab274605dcb1ddcc8472f1a098e389eb89ac76565d114541",
-        "authors": [
-          "Michael J. Bannister",
-          "Zhanpeng Cheng",
-          "William E. Devanny",
-          "David Eppstein"
-        ],
-        "locator": "Problem 45, Partial results, reduction from superpatterns",
-        "prior_credit": "Bannister, Cheng, Devanny and Eppstein augment a host permutation by three entries and stretch one coordinate. Gordon gives the detailed reduction in Appendix A."
-      },
       "reading": {
         "en": {
           "statement": "Let $n\\ge3$. If a permutation of length $m$ contains every $213$-avoiding permutation of length $n-3$ as a pattern, there exists a universal point set for order $n$ of size $m+3$.",
@@ -38,7 +23,46 @@
           "title": "从排列构造通用点集",
           "value": "控制宿主排列长度便可控制所需点数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At order three every host contains the empty pattern. Choose a triangle and add unused points. At higher orders the identity permutation forces the host to have at least the requested pattern length.",
+        "correspondence": {
+          "conclusion": "Let $n\\ge3$. If a permutation of length $m$ contains every $213$-avoiding permutation of length $n-3$ as a pattern, there exists a universal point set for order $n$ of size $m+3$.",
+          "correspondence": "A host for the shorter permutations gives a point set with three extra sites. The placement may be chosen separately for each planar graph.",
+          "definitions": "Use labels in Fin n. Adjacent pairs are unordered. Closed segments for distinct edges may meet only at images of common labels. The additional vertex test also covers isolated vertices. By Fáry’s theorem planarity of simple graphs is equivalent to admitting such a drawing with unrestricted coordinates. Strictly increasing indices select a subsequence. Pairwise comparisons encode its pattern, with no avoidance condition on the host.",
+          "hypotheses": "A universal set for order $n$ is a finite set in the real plane on which every simple planar graph on $n$ vertices admits an injective straight-line drawing. Edges meet only at common endpoints. No other vertex lies on an edge. The subset and labeling may depend on the graph. Containment means equal relative order along a subsequence. Avoidance excludes $i<j<k$ with $\\pi_j<\\pi_i<\\pi_k$.",
+          "reviewer": "site-review-x-gkoO4OsT5_r_1WOLxbqVpBHPucDabV7aZssTNI1MQ",
+          "scope": "This is the cardinality implication of the construction. There is no converse requirement that every universal set arise in this fashion.",
+          "source_statement": "Let $n\\ge3$. If a permutation of length $m$ contains every $213$-avoiding permutation of length $n-3$ as a pattern, there exists a universal point set for order $n$ of size $m+3$."
+        },
+        "dependencies": "Finite graphs, finite sets, cardinalities and closed segments in the real plane. ",
+        "domains": "Natural orders, finite simple graphs with labeled vertices and finite sets in the real Euclidean plane. ",
+        "evidence": {
+          "audit_sha256": "6ac1b44564eaa3b34ddf9dfe63ee312dbe9d05ca6294ef5444e7c4d7e52f6114",
+          "owner_pull_request": 1,
+          "proposal_sha256": "40da444114afa65d6bc37039e030431c033a57ee32fc9d8654cb8e64ffe3d515"
+        },
+        "nonvacuity": "An edgeless graph is planar at every order. A triangle needs three noncollinear points. For a fixed order, take one drawing per labeled planar graph. The finite union of their vertex sets is universal.",
+        "preparer": "site-publication-9a9527194c7985fba0a3ff8643b658e5a47fbc21",
+        "reviewer": "site-review-x-gkoO4OsT5_r_1WOLxbqVpBHPucDabV7aZssTNI1MQ",
+        "source_sha256": "426288298310b4ceab274605dcb1ddcc8472f1a098e389eb89ac76565d114541",
+        "target_digest": "e76f193e977ced6fc60c36e6db360aab38f99f293e2f30012a431cfef4121267"
+      },
+      "source": {
+        "authors": [
+          "Michael J. Bannister",
+          "Zhanpeng Cheng",
+          "William E. Devanny",
+          "David Eppstein"
+        ],
+        "locator": "Problem 45, Partial results, reduction from superpatterns",
+        "path": "README.md",
+        "prior_credit": "Bannister, Cheng, Devanny and Eppstein augment a host permutation by three entries and stretch one coordinate. Gordon gives the detailed reduction in Appendix A.",
+        "revision": "9a9527194c7985fba0a3ff8643b658e5a47fbc21",
+        "sha256": "426288298310b4ceab274605dcb1ddcc8472f1a098e389eb89ac76565d114541"
+      },
+      "state": "ready",
+      "target_digest": "e76f193e977ced6fc60c36e6db360aab38f99f293e2f30012a431cfef4121267"
     }
   }
 }
