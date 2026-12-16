@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-162240-84ED-AvoidingSuperpatternsGiveUniversalPointSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "e76f193e977ced6fc60c36e6db360aab38f99f293e2f30012a431cfef4121267",
+      "source": {
+        "revision": "9a9527194c7985fba0a3ff8643b658e5a47fbc21",
+        "path": "README.md",
+        "sha256": "426288298310b4ceab274605dcb1ddcc8472f1a098e389eb89ac76565d114541",
+        "authors": [
+          "Michael J. Bannister",
+          "Zhanpeng Cheng",
+          "William E. Devanny",
+          "David Eppstein"
+        ],
+        "locator": "Problem 45, Partial results, reduction from superpatterns",
+        "prior_credit": "Bannister, Cheng, Devanny and Eppstein augment a host permutation by three entries and stretch one coordinate. Gordon gives the detailed reduction in Appendix A."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge3$. If a permutation of length $m$ contains every $213$-avoiding permutation of length $n-3$ as a pattern, there exists a universal point set for order $n$ of size $m+3$.",
+          "title": "From a permutation to a universal point set",
+          "value": "A bound on host length gives a bound on the number of available points."
+        },
+        "zh": {
+          "statement": "设 $n\\ge3$。若一个长度为 $m$ 的排列包含每个长度为 $n-3$ 且避免 $213$ 的排列作为模式，则存在恰含 $m+3$ 个点的 $n$ 阶通用点集。",
+          "title": "从排列构造通用点集",
+          "value": "控制宿主排列长度便可控制所需点数。"
+        }
+      }
+    }
+  }
 }
