@@ -9,10 +9,16 @@ Relabel any missing edge to the omitted pair of sites. This draws the graph as a
 
 For a host containing all length-$k$ 213-avoiding permutations, the increasing and decreasing length-$k$ patterns use positions that can overlap at most once. Their union gives $2k\le m+1$. With $k=n-3$, the prescribed point count $m+3$ is at least $2n-4$. At order six this leaves eight points as the smallest budget allowed by the bound. The lemma applies to the frozen predicate `super45`.
 
+## Two strict drawings on six sites
+
+Use the same six sites $(3,8),(4,6),(1,4),(1,11),(2,9),(8,4)$ in both drawings. Number the sites and vertices from zero. For the graph missing the matching $01,23,45$, place vertices at sites $0,2,1,3,4,5$. For the graph missing the path edges $01,12,23$, use sites $0,3,1,4,2,5$.
+
+The Lean certificate checks distinct sites, noncollinearity and a strict same-side test for every pair of disjoint edges. For shared endpoints, noncollinearity forces the segments to meet only at that endpoint. Both drawings satisfy `Strict45`. The next step for universality at order six is to prove that every planar graph of that order admits a relabeling into one of the two certified graphs. [Lean certificate](SixSites.lean)
+
 Lean 4.35.0 at the admitted Mathlib revision checks the exact order-five statement. From this directory, with the pinned environment on `LEAN_PATH`, run the following commands with the frozen `Target.lean` in the current directory.
 
 ```sh
-for module in Target FiveSites CrossingSoundness NonedgeDrawing NoCollinearTriple RadialOrder OrderedFanObstruction OrderFive SuperpatternLength
+for module in Target FiveSites CrossingSoundness NonedgeDrawing NoCollinearTriple RadialOrder OrderedFanObstruction OrderFive SuperpatternLength SixSites
 do
   LEAN_PATH="$PWD:$LEAN_PATH" lean --trust=0 -DwarningAsError=true -o "$module.olean" "$module.lean" || exit
 done
