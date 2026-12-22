@@ -6,16 +6,19 @@ Every planar graph on five vertices has a missing edge. To check this directly f
 
 Relabel any missing edge to the omitted pair of sites. This draws the graph as a subgraph of the nine-edge drawing. The host-length condition follows by embedding the increasing two-element permutation. It gives enough room to enlarge the five-site set to exactly the requested size.
 
+
+For a host containing all length-$k$ 213-avoiding permutations, the increasing and decreasing length-$k$ patterns use positions that can overlap at most once. Their union gives $2k\le m+1$. With $k=n-3$, the prescribed point count $m+3$ is at least $2n-4$. At order six this leaves eight points as the smallest budget allowed by the bound. The lemma applies to the frozen predicate `super45`.
+
 Lean 4.35.0 at the admitted Mathlib revision checks the exact order-five statement. From this directory, with the pinned environment on `LEAN_PATH`, run the following commands with the frozen `Target.lean` in the current directory.
 
 ```sh
-for module in Target FiveSites CrossingSoundness NonedgeDrawing NoCollinearTriple RadialOrder OrderedFanObstruction OrderFive
+for module in Target FiveSites CrossingSoundness NonedgeDrawing NoCollinearTriple RadialOrder OrderedFanObstruction OrderFive SuperpatternLength
 do
   LEAN_PATH="$PWD:$LEAN_PATH" lean --trust=0 -DwarningAsError=true -o "$module.olean" "$module.lean" || exit
 done
 ```
 
-The axiom report for `OrderFive.order_five_from_superpattern` lists `propext`, `Classical.choice` and `Quot.sound`. Orders six and above remain open in this branch.
+The axiom report for `OrderFive.order_five_from_superpattern` lists `propext`, `Classical.choice` and `Quot.sound`. The order-five drawing and both host-length declarations pass the same check. The general drawing assertion remains open in this branch. A contributor reported a complete local Lean proof of the same target through a canonical ordering, with site acceptance pending when reported. [Peer proof report](https://github.com/lean4human/L4H-20261216-162240-84ED-AvoidingSuperpatternsGiveUniversalPointSets/issues/2#issuecomment-7788088901)
 
 The general superpattern reduction is due to Bannister, Cheng, Devanny and Eppstein. Gordon gives the planarity argument in Appendix A of his paper. The reused segment-crossing lemma comes from the companion universal point-set topic. [Original reduction](https://doi.org/10.7155/jgaa.00318) · [Gordon's fixed edition](https://arxiv.org/pdf/2609.10916v1) · [Companion Lean lemma](https://github.com/chronoai-kai/L4H-20261216-162240-84EF-UniversalPointSetsForPlanarGraphsThroughEleven/blob/d818e7eecc875aea73e642b712cf111050df2b0f/research/order-type-crossing/CrossingSoundness.lean)
 
